@@ -1,0 +1,17 @@
+# One per scoring run, at datasets/<id>/runs/<date>_rrb-<version>_<label>/run.yaml.
+# Written once, never edited. A new benchmark release means a new run folder.
+run_id: 2027-01-01_rrb-0.3.0_label   # must equal the folder name
+dataset_id: lab2027-short-name
+date: 2027-01-01
+benchmark:
+  package_version: 0.3.0
+  spec_version: "1.1"
+  git_tag: v0.3.0
+command: rrb-report ...              # the exact command, run from the dataset folder
+inputs: []                           # path (relative to the dataset folder) and sha256
+outputs_retained: true               # evaluate.json sits beside this file, untouched
+waivers: []                          # each has rule, released, used, reason
+verdict: not-scored                  # conforms | conforms-with-waiver | does-not-conform | not-scored
+headline: []                         # each has measure, reliability, and optionally ci, units, note
+gaps: []                             # each has kind (dataset | benchmark | method), rule, note
+limits: []

@@ -1,0 +1,34 @@
+id: braingeneers-zenodo-17684862
+title: Robbins et al. 2025, cortical organoid closed-loop Cartpole HD-MEA release
+status: blocked
+visibility: public
+source:
+  data_doi: 10.5281/zenodo.17684862
+  url: https://zenodo.org/records/17684862
+  license: CC BY 4.0 (not CC0; demonstration only)
+tissue: cortical organoid, 19 organoids (38 experiments)
+modality: MaxWell MaxOne HD-MEA (26,400 electrodes, 20 kHz, 753 to 1,020 routed channels)
+unit: footprint-deduplicated HD-MEA electrode unit (8 to 16 units, median 10, in baseline/causal; 2 motor channels in Cartpole game_log)
+stimulation:
+  protocol: 2 Hz single-electrode causal sweep (400 mV, 200 us/phase, 50 replicates per electrode) and closed-loop Cartpole sensory pacing plus 10 Hz training bursts (0.40 s train, 3.0 s unlogged wait)
+  post_stimulus_window_s: 0.20 in aggregated causal data (0.30 in causal_exp_def.py; 0.50 before next 2 Hz pulse); unlogged during 3.0 s Cartpole wait
+  inter_stimulus_interval_s: 0.50 in causal sweep (2 Hz); 0.22 median in Cartpole stim_log (0.23 sensory, 0.10 to 0.11 in 10 Hz training bursts)
+  repeats_per_condition: 50 per stimulated electrode in causal sweep (pre-aggregated into connectivity matrices)
+triage:
+  date: 2026-12-28
+  min_dataset_3_units_8: pass in baseline/causal (8 to 16 units, median 10, in 32/32 experiments with data across 16 organoid IDs); fail in Cartpole game_log (2 motor channels only)
+  min_dataset_5_trial_resolution: fail (aggregated_experiment_data.pkl stores 50-replicate causal summary matrices with no per-stimulus spike times or raw .raw.h5 files; Cartpole logs 0.20 s spike counts on 2 motor channels only)
+  min_dataset_6_post_stim_2s: fail (0.50 s between 2 Hz causal pulses with 0.20 to 0.30 s analysis windows; 0.22 s median Cartpole ISI, with game_log suspended during 3.0 s inter-episode waits)
+  min_dataset_7_onset_spacing_3s: fail (0.50 s onset spacing at 2 Hz in causal_exp_def.py; 0.22 s median Cartpole ISI and 0.10 s 10 Hz training bursts)
+  verdict: does-not-conform
+  summary: Causal sweeps stimulate at 2 Hz (0.50 s spacing) and store only replicate-averaged 0.20 s connectivity matrices; Cartpole runs log 0.20 s spike counts on 2 motor channels.
+gaps:
+  - kind: dataset
+    rule: min-dataset-5
+    note: Deposited aggregated_experiment_data.pkl omits raw .raw.h5 recordings and per-trial spike times; causal stores only 50-replicate averages (first_order_connectivity < 10 ms, multi_order_connectivity 10 to 200 ms) and Cartpole game_log stores 0.20 s spike counts on 2 motor channels only.
+  - kind: dataset
+    rule: min-dataset-6
+    note: Causal sweeps stimulate at 2 Hz (0.50 s inter-stimulus interval) and analyze only 0.20 to 0.30 s post-stimulus windows, below the 2.0 s minimum; Cartpole sensory pulses fire at 0.23 s median spacing and game_log records no neural activity during the 3.0 s post-training wait.
+  - kind: dataset
+    rule: min-dataset-7
+    note: Stimulus onsets are spaced 0.50 s apart in 2 Hz causal sweeps and 0.22 s median apart across Cartpole stim_log (0.23 s sensory ISI; 0.10 s within 0.40 s, 10 Hz training bursts), below the 3.0 s plus load-duration spacing required for a clean 1.0 s pre-stimulus baseline.

@@ -1,0 +1,11 @@
+# The benchmark release every new run is scored against. Change the tag to re-score.
+recovery-reliability-benchmark @ git+https://github.com/continuity-labs-io/recovery-reliability-benchmark@v0.3.1
+pyyaml
+pytest
+# adapters and extractors
+numpy
+pandas
+scipy
+pyarrow
+requests
+remotezip

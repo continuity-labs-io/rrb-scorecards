@@ -1,0 +1,24 @@
+id: kapucu2022-tampere
+title: Kapucu et al. 2022, comparative hPSC-derived and rat cortical network MEA development and pharmacology
+status: blocked
+visibility: public
+source:
+  paper_doi: 10.1038/s41597-022-01242-4
+  data_doi: 10.12751/g-node.wvr3jf
+  url: https://gin.g-node.org/NeuroGroup_TUNI/Comparative_MEA_dataset
+  license: CC BY 4.0 (not CC0; demonstration only)
+tissue: hPSC-derived and rat embryonic cortical cultures, 9 MEA plates (66 recordings)
+modality: Axion Maestro multiwell MEA (CytoView MEA 12, 64 electrodes/well for development/PCA; CytoView MEA 48, 16 electrodes/well for pharmacology; 12.5 kHz)
+unit: multi-unit MEA electrode with SWTTEO-detected spikes (> 10 spikes/min active threshold; up to 64 electrodes/well on 12-well plates and 16 electrodes/well on 48-well plates)
+stimulation:
+  protocol: none (spontaneous 10 min longitudinal development/PCA recordings and 30 min baseline/acute pharmacological plus 10 min TTX recordings; no electrical or optical stimulation)
+triage:
+  date: 2026-12-28
+  min_dataset_1_stimulation: fail (no electrical or optical stimulation)
+  min_dataset_3_units_8: pass in mature wells (11 to 64 active electrodes/well across peak/PCA 64-electrode 12-well sessions; 12 to 16 in 24/24 human DIV 29 wells and 8 to 16 in 35/42 rat DIV 22 wells on 16-electrode 48-well plates)
+  verdict: does-not-conform
+  summary: Longitudinal maturation (DIV 2 to 77) and acute five-compound pharmacology recordings contain only spontaneous activity with no electrical or optical stimulation.
+gaps:
+  - kind: dataset
+    rule: min-dataset-1
+    note: All 66 unique Axion MEA recordings (~740 min across 10 min developmental/PCA sessions from DIV 2 to 77 and 30 min baseline/acute pharmacological plus 10 min TTX sessions) capture spontaneous activity only, with no electrical or optical perturbation or stimulus-evoked recovery window.

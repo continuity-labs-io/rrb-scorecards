@@ -1,0 +1,22 @@
+id: sharf2022-organoid
+title: Sharf et al. 2022 human brain organoid HD-MEA recordings
+status: scored
+visibility: public
+contributor:
+  name: none (public deposit; Tal Sharf is counted among the Braingeneers)
+source:
+  data_doi: 10.25349/D9031Z
+  license: CC0
+tissue: human brain organoid, 13 recordings
+modality: MaxOne HD-MEA, Kilosort2 spike sorting
+unit: sorted unit
+trial: fixed-duration epoch standing in for a trial
+stimulation:
+  protocol: none (spontaneous activity only; each drug dose is a separate recording)
+triage:
+  date: 2026-11-07
+  min_dataset_1_stimulation: fail (no stimulation)
+  min_dataset_3_units_8: pass in 12 of 13 recordings
+  summary: Spontaneous only, so a machinery test and not an atlas row.
+adapter: adapters/sharf2022.py in the benchmark repository
+gaps: []

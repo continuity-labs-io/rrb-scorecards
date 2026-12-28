@@ -1,0 +1,31 @@
+run_id: 2026-11-07_rrb-0.1.0_all-recordings
+dataset_id: sharf2022-organoid
+date: 2026-11-07
+benchmark:
+  package_version: 0.1.0
+  spec_version: "1.0"
+  git_tag: v0.1.0
+  version_doi: 10.5281/zenodo.24020732
+command: scripts/sharf2022_g0.py in the benchmark repository at commits c455c31 and fd44537 (script removed at v0.2.0)
+inputs: []
+outputs_retained: false
+record_source: Reconstructed on 2026-12-10 from project notes written on 2026-11-08. The output files were not kept.
+waivers: []
+verdict: does-not-conform
+headline:
+  - measure: firing_rate_hz
+    reliability: 0.98 to 0.999
+    note: reference measure on spontaneous epochs, per recording; moved at most 0.03 under log, sqrt or rank re-expression
+gaps:
+  - kind: dataset
+    rule: min-dataset-1
+    note: No stimulation, so no recovery measure can be scored. Epochs stood in for trials.
+  - kind: dataset
+    rule: min-dataset-3
+    note: One recording (L6, 4 units) was correctly refused under the 8-unit minimum.
+  - kind: method
+    rule: record
+    note: Output files and the run script were not retained. Re-run at v0.3.0 with adapters/sharf2022.py to replace this reconstructed record.
+limits:
+  - A machinery test. Positive control passed every run and the code ran with zero changes to src/.
+  - At 14 units the shuffled null reached 0.96; at 18 units 0.56; at 90 or more units under 0.40.

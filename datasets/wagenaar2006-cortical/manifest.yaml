@@ -1,0 +1,22 @@
+id: wagenaar2006-cortical
+title: Wagenaar, Pine and Potter 2006, dense cortical cultures with stimulation
+status: blocked
+visibility: public
+source:
+  url: potterlab.bme.gatech.edu/development-data/
+  license: cite-us (not CC0; demonstration only)
+tissue: rat cortical culture, 58 cultures
+modality: 59-electrode MEA
+stimulation:
+  protocol: stimuli cycle through all 59 electrodes
+  inter_stimulus_interval_s: 0.30
+  recordings_with_stimulation: 364
+triage:
+  date: 2026-11-07
+  min_dataset_6_post_stim_2s: fail (0.30 s) in every file
+  verdict: does-not-conform
+  summary: No recovery window exists in any of 364 recordings.
+gaps:
+  - kind: dataset
+    rule: min-dataset-6
+    note: Stimuli every 0.30 s across all electrodes. Not rescuable by filtering to one electrode, because the other 58 fire during its gap. The ask to a lab is "leave two seconds after the pulse."

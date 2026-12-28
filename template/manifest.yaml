@@ -1,0 +1,30 @@
+# Copy template/ to datasets/<id>/ and fill this in before writing any code.
+id: lab2027-short-name            # must equal the folder name
+title: One line a stranger would understand
+status: intake                    # intake | triaged | adapted | scored | blocked
+visibility: held                  # held until the lab confirms deposit, then public
+contributor:
+  name: Lab or person
+  attribution: named | anonymized # the lab's choice, per CONTRIBUTING.md in the benchmark
+source:
+  data_doi:
+  url:
+  license: unknown                # contributions to the atlas are accepted under CC0 only
+  files: []                       # path, bytes, sha256 for each raw file used
+tissue:
+modality:
+unit:                             # what one unit is
+trial:                            # what one trial is
+stimulation:
+  protocol:
+  post_stimulus_window_s:
+  inter_stimulus_interval_s:
+  repeats_per_condition:
+triage:                           # answer from the format description, with the number found
+  date:
+  min_dataset_6_post_stim_2s:
+  min_dataset_3_units_8:
+  min_dataset_7_onset_spacing_3s:
+  summary:
+pipeline: []                      # the commands that turn raw files into tables/
+gaps: []                          # gaps found before any run; each has kind, rule, note

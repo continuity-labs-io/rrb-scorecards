@@ -1,0 +1,74 @@
+run_id: 2026-12-08_rrb-0.3.0_dynamic-control
+dataset_id: oshea2022-guinea-pig-heart
+date: 2026-12-08
+benchmark:
+  package_version: 0.3.0
+  spec_version: "1.1"
+  git_tag: v0.3.0
+  concept_doi: 10.5281/zenodo.24020731
+command: >-
+  python tools/rrb_waived.py evaluate 0.12 tables/dynamic/units.csv tables/dynamic/responses.csv
+  --measures apd80_ms,amp_pct,latency_ms --post-stim-window-s 0.12 --json
+inputs:
+  - path: tables/dynamic/units.csv
+    sha256: 7d2acba48bc52c13ab1b6fed9946b05e7cd563afa521c349b2d8b160ab791d7d
+  - path: tables/dynamic/responses.csv
+    sha256: 52a6ffdcdaadce45ca9d5ffe889cd403f005485380acbb6062952ec8db4f042c
+outputs_retained: true
+waivers:
+  - rule: min-dataset-6
+    released: 2.0 s minimum post-stimulus window
+    used: 0.12 s
+    reason: A paced heart recovers in about 100 ms and the next beat arrives within 130 to 160 ms.
+verdict: conforms-with-waiver
+reproduced:
+  date: 2026-12-10
+  from: raw .mat file through extract.py, adapter.py and a clean install of v0.3.0
+  result: tables byte-identical; evaluate.json identical apart from input paths
+headline:
+  - measure: apd80_ms
+    reliability: 0.940
+    ci: [0.922, 0.955]
+    units: 210
+    trials_per_condition: 10
+    note: pooled across four cycle lengths, condition-centered
+  - measure: amp_pct
+    reliability: 0.998
+    ci: [0.997, 0.998]
+    units: 210
+    trials_per_condition: 10
+    note: reference row; mostly reflects dye loading and illumination
+  - measure: latency_ms
+    reliability: 0.997
+    ci: [0.996, 0.998]
+    units: 210
+    trials_per_condition: 10
+    note: reference row; activation delay is set by position in the tissue
+gaps:
+  - kind: benchmark
+    rule: min-dataset-6
+    note: The 2 s post-stimulus rule fails every paced-beat heart recording. Heart needs a tissue-specific minimum.
+  - kind: benchmark
+    rule: min-dataset-7
+    note: The 3 s onset-spacing rule also fails paced heart data. It was not enforced on this tables-path run.
+  - kind: benchmark
+    rule: scope
+    note: Benchmark v0.x is scoped to neural preparations. A heart result is an exploration, not an atlas row.
+  - kind: benchmark
+    rule: split
+    note: The odd-even trial split is confounded by beat-to-beat alternans in paced heart.
+  - kind: dataset
+    rule: stimulus-times
+    note: Stimulus times are not in the files and were inferred from the optical upstroke.
+  - kind: dataset
+    rule: replication
+    note: One heart, one recording. A same-heart second recording agreed at r = 0.985 in a side check that is not filed here.
+  - kind: method
+    rule: extractor
+    note: The APD80 extractor is our own and has not been validated against ElectroMap.
+  - kind: method
+    rule: registration
+    note: Analysis choices were made the same day as the run and were not registered beforehand.
+limits:
+  - Units inside one heart are coupled tissue, not independent samples.
+  - Not human cells. Guinea pig ventricle relies on IKs more than human ventricle does.

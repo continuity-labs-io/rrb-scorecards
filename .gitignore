@@ -1,0 +1,12 @@
+docs/ai/
+.agents/
+.repomix/
+repomix*.json
+repomix-output.*
+output/
+data/
+work/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

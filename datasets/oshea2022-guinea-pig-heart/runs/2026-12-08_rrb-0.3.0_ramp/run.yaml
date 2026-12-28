@@ -1,0 +1,59 @@
+run_id: 2026-12-08_rrb-0.3.0_ramp
+dataset_id: oshea2022-guinea-pig-heart
+date: 2026-12-08
+benchmark:
+  package_version: 0.3.0
+  spec_version: "1.1"
+  git_tag: v0.3.0
+  concept_doi: 10.5281/zenodo.24020731
+command: >-
+  python tools/rrb_waived.py evaluate 0.12 tables/ramp/units.csv tables/ramp/responses.csv
+  --measures apd_shortening_ms,apd_pcl_slope --post-stim-window-s 0.12 --json
+inputs:
+  - path: tables/ramp/units.csv
+    sha256: 7d2acba48bc52c13ab1b6fed9946b05e7cd563afa521c349b2d8b160ab791d7d
+  - path: tables/ramp/responses.csv
+    sha256: 4f30e5165e3eb7821668e88da47e2a098dfd86f9ff6955e49fe116cfc4e16111
+outputs_retained: true
+waivers:
+  - rule: min-dataset-6
+    released: 2.0 s minimum post-stimulus window
+    used: 0.12 s
+    reason: A paced heart recovers in about 100 ms and the next beat arrives within 130 to 160 ms.
+verdict: conforms-with-waiver
+reproduced:
+  date: 2026-12-10
+  from: raw .mat file through extract.py, adapter.py and a clean install of v0.3.0
+  result: tables byte-identical; evaluate.json identical apart from input paths
+headline:
+  - measure: apd_pcl_slope
+    reliability: 0.656
+    ci: [0.548, 0.738]
+    units: 208
+    trials_per_condition: 10
+    note: slope of APD80 against cycle length across the 160 to 130 ms ramp
+  - measure: apd_shortening_ms
+    reliability: 0.465
+    ci: [0.297, 0.593]
+    units: 208
+    trials_per_condition: 10
+    note: APD80 at 160 ms minus APD80 at 130 ms
+gaps:
+  - kind: benchmark
+    rule: min-dataset-6
+    note: The 2 s post-stimulus rule fails every paced-beat heart recording. Heart needs a tissue-specific minimum.
+  - kind: benchmark
+    rule: unit-of-analysis
+    note: Rate-adaptation measures vary little between units inside one heart, so per-unit reliability is low by construction. For a drug-safety endpoint the unit should be the preparation or well.
+  - kind: dataset
+    rule: protocol
+    note: A pacing ramp is not an S1-S2 restitution protocol. Each "trial" is assembled from one beat per step.
+  - kind: method
+    rule: adapter-analysis
+    note: The ramp measures are computed in adapter.py, which goes beyond the benchmark's no-analysis adapter rule.
+  - kind: method
+    rule: extractor
+    note: The APD80 extractor is our own and has not been validated against ElectroMap.
+limits:
+  - One heart, one recording.
+  - Both measures fall below the benchmark's 0.70 within-session bar.

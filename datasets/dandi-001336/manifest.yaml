@@ -1,0 +1,36 @@
+id: dandi-001336
+title: Acha et al. 2026, neuromodulation in neural organoids with 3D shell MEAs
+status: blocked
+visibility: public
+source:
+  paper_doi: 10.1002/adhm.202503773
+  data_doi: 10.48324/dandi.001336/0.261202.2052
+  url: https://dandiarchive.org/dandiset/001336
+  license: CC BY 4.0 (not CC0; demonstration only)
+tissue: human neural organoid, 3 organoids (32 NWB recordings)
+modality: Intan 3D shell MEA (3-electrode 3-shank on SO1 and BO2; 16-electrode 4-shank with 12 active channels on BO14; 30 kHz)
+unit: sorted spike unit in /processing/sorted_spikes or /units (0 to 4 units per file across all 32 NWB files)
+stimulation:
+  protocol: simultaneous multi-electrode biphasic current pulses (233.3 us/phase, 466.7 us total, 5 to 60 uA, one file per amplitude) in BO2 (3 pulses/file) and BO14 (5 pulses/file after ~330 s baseline); single 1.83 s theta-burst sequence (10 four-pulse 100 Hz bursts at 5 Hz) in SO1 230622-Full (excised between paired PreStim and PostStim files)
+  post_stimulus_window_s: 11.84 to 31.07 in BO2; 27.48 to 30.88 in BO14; 611.63 after the single 1.83 s train in SO1 230622-Full (0.17 between 5 Hz bursts)
+  inter_stimulus_interval_s: 11.84 to 15.83 (median 15.13) in BO2; 27.48 to 30.69 (median 30.00) in BO14; 0.20 between 5 Hz bursts (0.01 within 100 Hz bursts) in SO1 230622-Full
+  repeats_per_condition: 3 pulses per current-amplitude file in BO2; 5 pulses per current-amplitude file in BO14; 1 theta-burst episode in SO1 230622-Full (0 in 9 PreStim/spontaneous files; excised from 8 PostStim files)
+triage:
+  date: 2026-12-28
+  min_dataset_2_trials_10: fail (3 pulses per current-amplitude file in BO2; 5 pulses per file in BO14; 1 theta-burst episode in SO1 230622-Full, or 10 bursts spaced 0.20 s apart; 0 stimuli in 9 SO1 PreStim/spontaneous files and excised from 8 SO1 PostStim files)
+  min_dataset_3_units_8: fail in all 32 of 32 NWB files (0 to 4 sorted units per file, with 1 in all 7 BO14 files, 0 to 2 in BO2, and 0 to 4 in SO1; 25 of 32 files have only 3 physical electrodes, and BO14 has 12 active of 16 electrodes with 1 sorted unit)
+  min_dataset_4_stimulus_timestamps: pass via 30 kHz /acquisition/ES_STIM waveform extraction in BO2 and BO14 (NWB /stimulus/presentation and /intervals are empty in all 32 files); fail in SO1 (no ES_STIM or stimulus table)
+  min_dataset_6_post_stim_2s: pass in BO2 (11.84 to 31.07 s) and BO14 (27.48 to 30.88 s); fail across the 10 bursts of SO1 230622-Full (0.17 s inter-burst gap; 611.63 s only as 1 unrepeated episode)
+  min_dataset_7_onset_spacing_3s: pass in BO2 (11.84 to 15.83 s onset spacing, 30.08 to 33.12 s baseline) and BO14 (27.48 to 30.69 s onset spacing, 329.83 to 332.58 s baseline); fail across the 10 bursts of SO1 230622-Full (0.20 s burst onset spacing)
+  verdict: does-not-conform
+  summary: Stimulus spacing passes in BO2 (~15 s) and BO14 (~30 s), but all 32 NWB files have only 0 to 4 sorted units and at most 3 to 5 pulses per session (or a single 1.83 s theta-burst episode in SO1).
+gaps:
+  - kind: dataset
+    rule: min-dataset-2
+    note: Current-amplitude sessions deliver only 3 biphasic pulses per file in sub-BO2 (7 files, 5 to 60 uA) and 5 pulses per file in sub-BO14 (7 files, 5 to 60 uA), below the 10-trial minimum; sub-SO1 deposits 9 unstimulated PreStim/spontaneous files, 8 PostStim files with stimulation excised, and 1 Full file with a single 1.83 s theta-burst episode (10 four-pulse 100 Hz bursts spaced 0.20 s apart).
+  - kind: dataset
+    rule: min-dataset-3
+    note: All 32 NWB files contain 0 to 4 sorted units (1 unit in all 7 sub-BO14 files, 0 to 2 in sub-BO2, and 0 to 4 in sub-SO1), below the 8-unit minimum; 25 of 32 files (sub-SO1 and sub-BO2) use 3-electrode shell MEAs, and sub-BO14 has 12 active of 16 shell electrodes but only 1 sorted unit.
+  - kind: dataset
+    rule: min-dataset-4
+    note: NWB /stimulus/presentation and /intervals tables are empty across all 32 files; pulse times are recoverable from 30 kHz /acquisition/ES_STIM traces in sub-BO2 and sub-BO14, but sub-SO1 omits ES_STIM and excises the 4.00 s stimulation window between paired PreStim and PostStim files (retained only as raw voltage artifacts in sub-SO1_ses-SO1-230622-Full_ecephys.nwb).

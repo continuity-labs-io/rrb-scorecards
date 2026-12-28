@@ -1,0 +1,36 @@
+id: oshea2022-guinea-pig-heart
+title: O'Shea 2022 guinea pig whole-heart optical mapping, paced
+status: scored
+visibility: public
+contributor:
+  name: none (public deposit, scored without the authors' involvement)
+  attribution: cite the paper
+source:
+  paper_doi: 10.1038/s41597-022-01253-1
+  data_doi: 10.6084/m9.figshare.17158748.v1
+  license: CC0
+  archive: one 43 GB zip, read by byte range with fetch.py
+  files:
+    - path: Guinea Pig Data/04092017/_GP04092017_Dynamic Control.mat
+      bytes: 232295696
+      sha256: 9fca5aa37d5aa45ed5a2b5a034982494fd78e3a9f9b4bb58eafd911aaff53d70
+tissue: guinea pig whole heart, ex vivo
+modality: optical mapping (voltage dye), 500 Hz, 64x64 pixels
+unit: 4x4 pixel block inside the tissue mask (210 units)
+trial: one paced beat
+stimulation:
+  protocol: dynamic pacing ramp, cycle length stepped 160, 150, 140, 130 ms and shorter
+  post_stimulus_window_s: 0.13 to 0.16 (the next beat arrives)
+  inter_stimulus_interval_s: 0.13 to 0.16
+  repeats_per_condition: about 10 beats per cycle length in the scored steps
+  stimulus_times: not in the files; inferred from the optical upstroke
+triage:
+  min_dataset_6_post_stim_2s: fail (0.13 to 0.16 s)
+  min_dataset_3_units_8: pass (210)
+  min_dataset_7_onset_spacing_3s: fail (0.13 to 0.16 s)
+  summary: Fails both timing rules as released. Scored with min-dataset-6 waived to 0.12 s.
+pipeline:
+  - python fetch.py data/raw "Guinea Pig Data/04092017/_GP04092017_Dynamic Control.mat"
+  - python extract.py "data/raw/_GP04092017_Dynamic Control.mat" work/dync
+  - python adapter.py work/dync tables
+gaps: []
